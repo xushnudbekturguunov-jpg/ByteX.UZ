@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050806" />
+  <meta name="description" content="Xushnudbek Turguunov (Turgunov Xushnudbek) tomonidan yaratilgan Bytex / ByteX uz dasturlari, saytlar va loyihalar to‘plami." />
+  <title>Bytex loyihalari — Xushnudbek Turguunov | ByteX uz</title>
+  <link rel="canonical" href="__PUBLIC_SITE_URL__/projects.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="__PUBLIC_SITE_URL__/projects.html" />
+  <meta property="og:title" content="Bytex loyihalari — Xushnudbek Turguunov" />
+  <meta property="og:description" content="Bytex / ByteX uz dasturlari, saytlar va loyihalar to‘plami." />
+  <meta property="og:image" content="__PUBLIC_SITE_URL__/assets/profile-bytex.png" />
+  <link rel="icon" type="image/png" href="assets/bytex-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/projects.css?v=2" />
+  <script src="js/projects.js?v=4" defer></script>
+</head>
+<body class="projects-app">
+  <header class="projects-nav">
+    <a class="brand" href="index.html#home" aria-label="Bytex bosh sahifa">
+      <img src="assets/bytex-logo.png" class="brand-logo" alt="Bytex" width="96" height="64" />
+      <span class="brand-name">BYTEX</span>
+    </a>
+    <nav aria-label="Sahifa havolalari">
+      <a href="index.html#about">Men haqimda</a>
+      <a href="index.html#services">Xizmatlar</a>
+      <a href="index.html#contact" class="projects-nav-cta">Bog‘lanish</a>
+    </nav>
+  </header>
+
+  <main class="projects-main">
+    <section class="projects-intro">
+      <a href="index.html#projects" class="back-link"><span aria-hidden="true">←</span> Portfolio bosh sahifasi</a>
+      <span class="projects-eyebrow"><span class="pulse-dot"></span> BYTEX · ISHLAR TO‘PLAMI</span>
+      <h1>Loyihalarim<span class="g">.</span></h1>
+      <p>Yaratgan dastur, sayt va platformalarim bilan tanishing. Dasturlarni yuklab olib ko‘ring yoki saytlarni bevosita oching.</p>
+      <div class="projects-count" id="projectCount" aria-live="polite">Loyihalar yuklanmoqda…</div>
+    </section>
+
+    <section class="gallery-section" aria-label="Loyihalar galereyasi">
+      <div class="project-gallery" id="projectGallery" aria-live="polite"></div>
+      <div class="gallery-empty" id="galleryEmpty" hidden>
+        <div class="empty-mark" aria-hidden="true">&lt;/&gt;</div>
+        <h2>Yangi loyihalar tez orada</h2>
+        <p>Hozircha galereyada loyiha yo‘q. Yangi ishlar shu yerda paydo bo‘ladi.</p>
+        <a href="index.html#contact" class="btn btn-ghost">Loyiha buyurtma qilish</a>
+      </div>
+      <div class="gallery-error" id="galleryError" hidden>
+        <h2>Galereyaga ulanib bo‘lmadi</h2>
+        <p id="galleryErrorText">Loyiha serverini ishga tushirib, sahifani yangilang.</p>
+        <button id="retryGallery" class="btn btn-ghost" type="button">Qayta urinish</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="projects-footer">
+    <button class="admin-entry" id="adminEntry" type="button">Admin panel</button>
+    <a href="index.html#home" class="footer-brand-mini"><img src="assets/bytex-logo.png" alt="" width="68" height="46" /><span>BYTEX</span></a>
+    <span>© <span id="projectsYear">2026</span> Bytex · Turgunov Xushnudbek</span>
+  </footer>
+
+  <dialog class="project-dialog site-dialog" id="projectDialog" aria-labelledby="detailTitle">
+    <div class="dialog-shell">
+      <div class="dialog-topline">
+        <a class="detail-action btn btn-primary" id="detailAction" href="#" target="_blank" rel="noopener" hidden></a>
+        <button class="icon-button" type="button" data-close="projectDialog" aria-label="Yopish">×</button>
+      </div>
+      <div class="detail-heading">
+        <span class="project-kind" id="detailKind"></span>
+        <h2 id="detailTitle"></h2>
+        <p id="detailDescription"></p>
+      </div>
+      <div class="detail-gallery" id="detailGallery" hidden>
+        <div class="gallery-stage">
+          <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Oldingi rasm">‹</button>
+          <img id="galleryImage" src="" alt="Loyiha skrinshoti" />
+          <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Keyingi rasm">›</button>
+          <span class="gallery-position" id="galleryPosition"></span>
+        </div>
+        <div class="gallery-thumbnails" id="galleryThumbnails" aria-label="Skrinshotlar"></div>
+      </div>
+      <div class="detail-no-images" id="detailNoImages" hidden>Skrinshotlar hali qo‘shilmagan.</div>
+    </div>
+  </dialog>
+
+  <dialog class="site-dialog small-dialog" id="loginDialog" aria-labelledby="loginTitle">
+    <div class="dialog-shell">
+      <div class="dialog-topline"><span class="offer-kicker">BYTEX · MAXSUS KIRISH</span><button class="icon-button" type="button" data-close="loginDialog" aria-label="Yopish">×</button></div>
+      <h2 id="loginTitle">Admin panel</h2>
+      <p class="dialog-hint">Davom etish uchun admin parolini kiriting.</p>
+      <form id="loginForm" class="stack-form">
+        <label>Parol<input type="password" name="password" autocomplete="current-password" required /></label>
+        <p class="form-message" id="loginMessage" role="status"></p>
+        <button class="btn btn-primary" type="submit">Kirish</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="site-dialog admin-dialog" id="adminDialog" aria-labelledby="adminTitle">
+    <div class="dialog-shell">
+      <div class="dialog-topline"><div><span class="offer-kicker">YOPIQ BO‘LIM</span><h2 id="adminTitle">Loyihalarni boshqarish</h2></div><button class="icon-button" type="button" data-close="adminDialog" aria-label="Yopish">×</button></div>
+      <div class="admin-toolbar">
+        <p id="adminCount">Loyihalar yuklanmoqda…</p>
+        <button class="btn btn-primary" id="openUpload" type="button"><span aria-hidden="true">＋</span> Yangi loyiha qo‘shish</button>
+      </div>
+      <div class="admin-list" id="adminList"></div>
+      <button class="admin-logout" id="adminLogout" type="button">Admin paneldan chiqish</button>
+    </div>
+  </dialog>
+
+  <dialog class="site-dialog upload-dialog" id="uploadDialog" aria-labelledby="uploadTitle">
+    <div class="dialog-shell">
+      <div class="dialog-topline"><div><span class="offer-kicker">YANGI ISHNI NASHR QILISH</span><h2 id="uploadTitle">Loyiha ma’lumotlari</h2></div><button class="icon-button" type="button" data-close="uploadDialog" aria-label="Yopish">×</button></div>
+      <form id="uploadForm" class="stack-form" enctype="multipart/form-data">
+        <label>Loyiha turi
+          <select name="projectType" id="projectType">
+            <option value="software">Dastur yoki ilova</option>
+            <option value="website">Sayt yoki platforma — manzil kiritish</option>
+          </select>
+        </label>
+        <label>Dastur / sayt nomi<input type="text" name="title" maxlength="100" placeholder="Masalan: Bytex CRM" required /></label>
+        <div id="softwareFields">
+          <label>Faylni saqlash usuli
+            <select name="softwareStorage" id="softwareStorage">
+              <option value="upload">Serverga yuklash</option>
+              <option value="drive">Google Drive havolasi</option>
+            </select>
+          </label>
+          <div id="softwareUploadFields">
+            <label>Dastur fayli <span class="field-note">ZIP, EXE, RAR yoki APK · 350 MB gacha</span><input type="file" name="projectFile" id="projectFile" accept=".zip,.exe,.rar,.apk" /></label>
+          </div>
+          <div id="softwareDriveFields" hidden>
+            <label>Google Drive fayl havolasi<input type="url" name="driveUrl" id="driveUrl" placeholder="https://drive.google.com/file/d/.../view" /></label>
+            <p class="field-note">Drive’da “Anyone with the link” va “Viewer” ruxsatini yoqing.</p>
+          </div>
+        </div>
+        <div id="websiteFields" hidden>
+          <label>Sayt manzili<input type="url" name="siteUrl" id="siteUrl" placeholder="https://example.com" /></label>
+        </div>
+        <label>Ma’lumot<textarea name="description" rows="4" maxlength="2500" placeholder="Loyiha nima qiladi va uni qanday ishlatish mumkin?" required></textarea></label>
+        <label>Skrinshotlar <span class="field-note">PNG, JPG yoki WEBP · tartib galereyada saqlanadi</span><input type="file" name="screenshots" id="screenshots" accept="image/png,image/jpeg,image/webp" multiple /></label>
+        <div class="upload-previews" id="uploadPreviews" aria-live="polite"></div>
+        <p class="form-message" id="uploadMessage" role="status"></p>
+        <button class="btn btn-primary upload-submit" type="submit">Saqlash va galereyaga chiqarish</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

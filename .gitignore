@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/projects.json
+uploads/**/*.zip
+uploads/**/*.exe
+uploads/**/*.rar
+uploads/**/*.apk

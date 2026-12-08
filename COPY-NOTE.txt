@@ -1,0 +1,4 @@
+Bytexuz — GitHub/Render uchun kichraytirilgan nusxa
+
+Sayt kodi, statik aktivlar va kichik skrinshotlar saqlandi. 100 MB dan katta fayllar, .env va node_modules kiritilmadi.
+Original loyihadagi uploads/.../program.zip (258.9 MB) o‘z joyida qolgan. Render deploy bo‘lgach uni Admin orqali yuklang yoki Drive havolasini biriktiring.
